@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Temperature Converter</h2>
+
+    <label for="temperature">Enter Temperature:</label>
+    <input type="number" id="temperature" placeholder="e.g., 100" />
+
+    <label for="unit">From Unit:</label>
+    <select id="unit">
+      <option value="celsius">Celsius</option>
+      <option value="fahrenheit">Fahrenheit</option>
+      <option value="kelvin">Kelvin</option>
+    </select>
+
+    <label for="convertTo">Convert To:</label>
+    <select id="convertTo">
+      <option value="celsius">Celsius</option>
+      <option value="fahrenheit">Fahrenheit</option>
+      <option value="kelvin">Kelvin</option>
+    </select>
+
+    <button onclick="convertTemperature()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convertTemperature() {
+      const temp = parseFloat(document.getElementById("temperature").value);
+      const fromUnit = document.getElementById("unit").value;
+      const toUnit = document.getElementById("convertTo").value;
+      const resultField = document.getElementById("result");
+
+      if (isNaN(temp)) {
+        resultField.innerText = "Please enter a valid number.";
+        return;
+      }
+
+      let converted;
+
+      // First, convert from source to Celsius
+      let tempInCelsius;
+      if (fromUnit === "celsius") {
+        tempInCelsius = temp;
+      } else if (fromUnit === "fahrenheit") {
+        tempInCelsius = (temp - 32) * (5 / 9);
+      } else if (fromUnit === "kelvin") {
+        tempInCelsius = temp - 273.15;
+      }
+
+      // Then, convert from Celsius to target unit
+      if (toUnit === "celsius") {
+        converted = tempInCelsius;
+      } else if (toUnit === "fahrenheit") {
+        converted = (tempInCelsius * 9 / 5) + 32;
+      } else if (toUnit === "kelvin") {
+        converted = tempInCelsius + 273.15;
+      }
+
+      resultField.innerText = `Converted Temperature: ${converted.toFixed(2)}° ${toUnit.charAt(0).toUpperCase() + toUnit.slice(1)}`;
+    }
+  </script>
+</body>
+</html>
